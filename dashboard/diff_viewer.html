@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Clara Automation Diff Viewer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Inter',sans-serif;
+background:#f3f6fb;
+margin:0;
+padding:40px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+margin-bottom:40px;
+color:#222;
+}
+
+.card{
+background:white;
+border-radius:10px;
+padding:20px;
+margin-bottom:25px;
+box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+.field{
+font-size:18px;
+font-weight:600;
+margin-bottom:15px;
+color:#333;
+}
+
+.row{
+display:flex;
+gap:20px;
+}
+
+.version{
+flex:1;
+padding:15px;
+border-radius:8px;
+font-size:14px;
+line-height:1.5;
+}
+
+.v1{
+background:#eef2ff;
+border-left:4px solid #6366f1;
+}
+
+.v2{
+background:#fff1f2;
+border-left:4px solid #ef4444;
+color:#b91c1c;
+}
+
+.label{
+font-weight:600;
+margin-bottom:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="title">Account Diff Viewer</h1>
+
+<div id="diff"></div>
+
+</div>
+
+<script>
+
+const account = prompt("Enter account ID (example: account_001)")
+
+document.getElementById("title").innerText = "Account " + account + " : v1 → v2 Changes"
+
+async function loadDiff(){
+
+let v1 = await fetch(`../outputs/accounts/${account}/v1/account_memo.json`)
+let v2 = await fetch(`../outputs/accounts/${account}/v2/account_memo.json`)
+
+let data1 = await v1.json()
+let data2 = await v2.json()
+
+let container = document.getElementById("diff")
+
+for(let key in data1){
+
+let value1 = JSON.stringify(data1[key],null,2)
+let value2 = JSON.stringify(data2[key],null,2)
+
+if(value1 !== value2){
+
+let card = document.createElement("div")
+card.className="card"
+
+card.innerHTML = `
+<div class="field">${key}</div>
+
+<div class="row">
+
+<div class="version v1">
+<div class="label">v1</div>
+<pre>${value1}</pre>
+</div>
+
+<div class="version v2">
+<div class="label">v2</div>
+<pre>${value2}</pre>
+</div>
+
+</div>
+`
+
+container.appendChild(card)
+
+}
+
+}
+
+}
+
+loadDiff()
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+{
+    "account_id": "account_001",
+    "company_name": "BrightFlow Plumbing",
+    "business_hours": {
+        "days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+        ],
+        "start": "8:00",
+        "end": "18:00",
+        "timezone": ""
+    },
+    "office_address": "",
+    "services_supported": [
+        "plumbing",
+        "hvac",
+        "electrical"
+    ],
+    "emergency_definition": [],
+    "emergency_routing_rules": [
+        "senior technician first"
+    ],
+    "non_emergency_routing_rules": [],
+    "call_transfer_rules": {
+        "timeout_seconds": "",
+        "retries": "",
+        "fallback_message": ""
+    },
+    "integration_constraints": [],
+    "after_hours_flow_summary": "",
+    "office_hours_flow_summary": "",
+    "questions_or_unknowns": [],
+    "notes": ""
+}

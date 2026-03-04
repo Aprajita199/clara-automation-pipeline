@@ -1,0 +1,33 @@
+{
+    "account_id": "account_002",
+    "company_name": "GreenFlow HVAC",
+    "business_hours": {
+        "days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+        ],
+        "start": "8:30",
+        "end": "17:30",
+        "timezone": ""
+    },
+    "office_address": "",
+    "services_supported": [
+        "hvac"
+    ],
+    "emergency_definition": [],
+    "emergency_routing_rules": [],
+    "non_emergency_routing_rules": [],
+    "call_transfer_rules": {
+        "timeout_seconds": "",
+        "retries": "",
+        "fallback_message": ""
+    },
+    "integration_constraints": [],
+    "after_hours_flow_summary": "",
+    "office_hours_flow_summary": "",
+    "questions_or_unknowns": [],
+    "notes": ""
+}
